@@ -30,7 +30,7 @@
 		<true/>
 	</dict>
 	<key>NSHumanReadableCopyright</key>
-	<string>© 2026 Protomota, LLC. Free and open source (MIT).</string>
+	<string>A Project ATOM project. Free and open source under the MIT license.</string>
 	<key>SUFeedURL</key>
 	<string>$(JOBLEY_UPDATE_FEED)</string>
 	<key>SUPublicEDKey</key>

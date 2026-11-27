@@ -37,6 +37,10 @@ struct PhoneSettings: View {
                 Link("Privacy", destination: URL(string: "https://jobley.ai/privacy/")!)
                 Link("What counts as a good job", destination: URL(string: "https://jobley.ai/help/#rules")!)
             }
+            Section {
+                AtomProductPill().frame(maxWidth: .infinity)
+            }
+            .listRowBackground(Color.clear)
         }
         .navigationTitle("Settings")
     }

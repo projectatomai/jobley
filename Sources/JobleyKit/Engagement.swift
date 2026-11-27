@@ -9,7 +9,7 @@ import Foundation
 /// Jobley is free: no tips, no purchases, no paid support.
 public struct Engagement {
     public enum Action: String, CaseIterable, Identifiable, Sendable {
-        case share, feedback, rate, newsletter, lab, apps
+        case share, feedback, rate, apps
         public var id: Self { self }
     }
 
@@ -27,12 +27,9 @@ public struct Engagement {
 
     public enum Links {
         public static let website = URL(string: "https://jobley.ai/")!
-        public static let feedback = URL(string: "https://protomota.com/apps?app=jobley#feedback")!
-        public static let newsletter = URL(string: "https://newsletter.protomota.com")!
-        public static let lab = URL(string: "https://lab.protomota.com")!
-        public static let apps = URL(string: "https://protomota.com/apps")!
-        /// Support is our Discord only, and it is free.
-        public static let discord = URL(string: "https://discord.gg/FMfeU8cypS")!
+        /// Feedback and free support both go to the Project ATOM feedback form.
+        public static let feedback = URL(string: "https://projectatom.ai/apps?app=jobley#feedback")!
+        public static let apps = URL(string: "https://projectatom.ai/apps")!
         public static let source = URL(string: "https://github.com/protomota/jobley")!
     }
 

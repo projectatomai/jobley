@@ -96,6 +96,7 @@ struct SupportSettings: View {
                 Link("Source code (MIT)", destination: Engagement.Links.source)
                 if updates.isAvailable { CheckForUpdatesButton(updates: updates) }
             }
+            Section { AtomProductPill().frame(maxWidth: .infinity) }
         }
         .formStyle(.grouped)
     }

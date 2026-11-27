@@ -1,8 +1,8 @@
 import SwiftUI
 import JobleyKit
 
-/// The house Standard Settings set: rating, the reminder card, share, feedback, newsletter, Join the
-/// Lab, more free apps and free support in our Discord. Jobley is free: no tips, no purchases.
+/// The house Standard Settings set: rating, the reminder card, share, feedback, more free apps from
+/// Project ATOM and free support through the feedback form. Jobley is free: no tips, no purchases.
 @MainActor
 public final class EngagementModel: ObservableObject {
     public static let shared = EngagementModel()
@@ -52,9 +52,7 @@ public struct SupportCard: View {
                     .accessibilityIdentifier("supportShare")
                     action("Send Feedback", "Tell us what to fix or add", "bubble.left.and.bubble.right", .feedback, Engagement.Links.feedback)
                     action("Rate Jobley", "Share your experience", "star", .rate, Engagement.Links.feedback)
-                    action("Join the Newsletter", "What we're building, once in a while", "envelope", .newsletter, Engagement.Links.newsletter)
-                    action("Join the Lab", "Our community on Discord", "person.3", .lab, Engagement.Links.lab)
-                    action("More Free Apps by Protomota", "Explore more free apps from our studio", "square.grid.2x2", .apps, Engagement.Links.apps)
+                    action("More Free Apps from Project ATOM", "Every one is a Project ATOM project", "square.grid.2x2", .apps, Engagement.Links.apps)
                 }
                 .buttonStyle(.plain)
             }
@@ -134,10 +132,8 @@ public struct SupportRows: View {
             ShareLink(item: Engagement.Links.website) { label("Share Jobley", "square.and.arrow.up") }
                 .simultaneousGesture(TapGesture().onEnded { model.record(.share) })
             Button { visit(.feedback, Engagement.Links.feedback) } label: { label("Send Feedback", "bubble.left.and.bubble.right") }
-            Button { visit(.newsletter, Engagement.Links.newsletter) } label: { label("Newsletter", "envelope") }
-            Button { visit(.lab, Engagement.Links.lab) } label: { label("Join the Lab", "person.3") }
-            Button { visit(.apps, Engagement.Links.apps) } label: { label("More Free Apps by Protomota", "square.grid.2x2") }
-            Button { openURL(Engagement.Links.discord) } label: { label("Support", "questionmark.bubble", detail: "Free, in our Discord") }
+            Button { visit(.apps, Engagement.Links.apps) } label: { label("More Free Apps from Project ATOM", "square.grid.2x2") }
+            Button { openURL(Engagement.Links.feedback) } label: { label("Technical Support", "questionmark.bubble", detail: "We read every note") }
                 .accessibilityIdentifier("settingsSupport")
             Button { showingCard = true } label: { label("More Information & Support", "info.circle") }
         }
@@ -173,7 +169,44 @@ public struct SupportRows: View {
 public struct SupportFooter: View {
     public init() {}
     public var body: some View {
-        Text("Jobley is free and open source (MIT). Sharing it, rating it and sending feedback help the most.")
+        Text("A Project ATOM project. Jobley is free and open source (MIT). Sharing it, rating it and sending feedback help the most.")
             .font(.footnote).foregroundStyle(Theme.muted)
+    }
+}
+
+/// The shared "A Project ATOM project" brand pill, copied from Bucksley: black capsule, the atom
+/// lockup (AtomCredit in each app's asset catalog), white semibold label.
+public struct AtomProductPill: View {
+    public init() {}
+    public var body: some View {
+        Link(destination: URL(string: "https://projectatom.ai/")!) {
+            HStack(spacing: 10) {
+                Image("AtomCredit")
+                    .renderingMode(.original)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 46, height: 20)
+                    .accessibilityHidden(true)
+                Text("A Project ATOM project")
+                    .font(.system(size: 13.5, weight: .semibold))
+                    .lineLimit(1)
+                Image(systemName: "arrow.up.right")
+                    .font(.caption.weight(.medium))
+                    .accessibilityHidden(true)
+            }
+            .fixedSize()
+            .padding(.leading, 10)
+            .padding(.trailing, 16)
+            .padding(.vertical, 9)
+            .foregroundStyle(.white)
+            .background(Color(red: 11 / 255, green: 14 / 255, blue: 22 / 255), in: Capsule())
+            .overlay { Capsule().strokeBorder(Color(red: 29 / 255, green: 34 / 255, blue: 48 / 255)) }
+            .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("settings.atomProduct")
+        #if os(macOS)
+        .help("Visit projectatom.ai")
+        #endif
     }
 }

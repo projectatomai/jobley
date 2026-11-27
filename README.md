@@ -10,7 +10,7 @@ This repository holds the two apps. The website and API live at [jobley.ai](http
 
 People decide everything. Nothing in Jobley ranks, scores, filters or decides on a job or a person. Lists of people are oldest first.
 
-Free and open source under the [MIT License](LICENSE). No ads, no paid posts, no purchases. Support is free in [our Discord](https://discord.gg/FMfeU8cypS).
+Free and open source under the [MIT License](LICENSE). No ads, no paid posts, no purchases. Help is free through the [feedback form](https://projectatom.ai/apps?app=jobley#feedback). A [Project ATOM](https://projectatom.ai/) project.
 
 ## Build
 

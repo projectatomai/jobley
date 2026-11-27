@@ -1,7 +1,7 @@
 # XcodeGen spec: `brew install xcodegen && xcodegen` creates Jobley.xcodeproj with the Mac app
 # (the curator's desk) and the iPhone app (the board for everyone, plus the review queue for
 # curators and moderators). Both use the local Swift package for shared code.
-# Releases follow RELEASING.md once the name is confirmed.
+# Releases follow RELEASING.md.
 name: Jobley
 options:
   bundleIdPrefix: com.protomota
@@ -36,9 +36,9 @@ targets:
       base:
         ENABLE_HARDENED_RUNTIME: YES
         PROVISIONING_PROFILE_SPECIFIER: $(JOBLEY_RELEASE_PROFILE)
-        # Filled in at the first signed release (RELEASING.md). Empty keeps Sparkle off.
-        JOBLEY_UPDATE_FEED: ""
-        JOBLEY_UPDATE_PUBLIC_KEY: ""
+        # Sparkle: the signed feed on the website and the public half of the update key (RELEASING.md).
+        JOBLEY_UPDATE_FEED: https:/$()/jobley.ai/appcast.xml
+        JOBLEY_UPDATE_PUBLIC_KEY: "rRjcXrsED33G3oKThW+dC2BCK1wFEtrTfKUs5xKUH5k="
     entitlements:
       path: Apps/Mac/JobleyMac.entitlements
       properties:

@@ -2,7 +2,7 @@ import Combine
 import Sparkle
 import SwiftUI
 
-/// Sparkle updates for the Mac build downloaded from the Jobsley site.
+/// Sparkle updates for the Mac build downloaded from the Jobley site.
 /// Debug builds and builds without a feed or signing key leave the updater off.
 @MainActor
 final class AppUpdates: ObservableObject {

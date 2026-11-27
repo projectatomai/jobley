@@ -1,77 +1,77 @@
-# XcodeGen spec: `brew install xcodegen && xcodegen` creates Jobsley.xcodeproj with the Mac app
+# XcodeGen spec: `brew install xcodegen && xcodegen` creates Jobley.xcodeproj with the Mac app
 # (the curator's desk) and the iPhone app (the board for everyone, plus the review queue for
 # curators and moderators). Both use the local Swift package for shared code.
 # Releases follow RELEASING.md once the name is confirmed.
-name: Jobsley
+name: Jobley
 options:
   bundleIdPrefix: com.protomota
   deploymentTarget: { macOS: "15.0", iOS: "18.0" }
 packages:
-  Jobsley: { path: . }
+  Jobley: { path: . }
   Sparkle: { url: https://github.com/sparkle-project/Sparkle, from: "2.10.0" }
 settings:
   base:
     MARKETING_VERSION: "0.1.0"
     CURRENT_PROJECT_VERSION: "1"
     SWIFT_VERSION: "5.0"
-    PRODUCT_NAME: Jobsley
-    PRODUCT_BUNDLE_IDENTIFIER: com.protomota.jobsley
+    PRODUCT_NAME: Jobley
+    PRODUCT_BUNDLE_IDENTIFIER: com.protomota.jobley
     DEVELOPMENT_TEAM: 22HV69L32T
     CODE_SIGN_STYLE: Automatic
     ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
     ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
 targets:
-  JobsleyMac:
+  JobleyMac:
     type: application
     platform: macOS
     sources: [Apps/Mac]
     dependencies:
-      - package: Jobsley
-        product: JobsleyKit
-      - package: Jobsley
-        product: JobsleyUI
+      - package: Jobley
+        product: JobleyKit
+      - package: Jobley
+        product: JobleyUI
       - package: Sparkle
         product: Sparkle
     settings:
       base:
         ENABLE_HARDENED_RUNTIME: YES
-        PROVISIONING_PROFILE_SPECIFIER: $(JOBSLEY_RELEASE_PROFILE)
+        PROVISIONING_PROFILE_SPECIFIER: $(JOBLEY_RELEASE_PROFILE)
         # Filled in at the first signed release (RELEASING.md). Empty keeps Sparkle off.
-        JOBSLEY_UPDATE_FEED: ""
-        JOBSLEY_UPDATE_PUBLIC_KEY: ""
+        JOBLEY_UPDATE_FEED: ""
+        JOBLEY_UPDATE_PUBLIC_KEY: ""
     entitlements:
-      path: Apps/Mac/JobsleyMac.entitlements
+      path: Apps/Mac/JobleyMac.entitlements
       properties:
         com.apple.security.network.client: true
     info:
       path: Apps/Mac/Info.plist
       properties:
-        CFBundleDisplayName: Jobsley
+        CFBundleDisplayName: Jobley
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSApplicationCategoryType: public.app-category.business
         ITSAppUsesNonExemptEncryption: false
         NSHumanReadableCopyright: "© 2026 Protomota, LLC. Free and open source (MIT)."
-        SUFeedURL: $(JOBSLEY_UPDATE_FEED)
-        SUPublicEDKey: $(JOBSLEY_UPDATE_PUBLIC_KEY)
+        SUFeedURL: $(JOBLEY_UPDATE_FEED)
+        SUPublicEDKey: $(JOBLEY_UPDATE_PUBLIC_KEY)
         NSAppTransportSecurity: { NSAllowsLocalNetworking: true }
-  JobsleyPhone:
+  JobleyPhone:
     type: application
     platform: iOS
     sources: [Apps/iPhone]
     dependencies:
-      - package: Jobsley
-        product: JobsleyKit
-      - package: Jobsley
-        product: JobsleyUI
+      - package: Jobley
+        product: JobleyKit
+      - package: Jobley
+        product: JobleyUI
     settings:
       base:
         TARGETED_DEVICE_FAMILY: "1,2"   # iPhone and iPad
-        PROVISIONING_PROFILE_SPECIFIER: $(JOBSLEY_IOS_RELEASE_PROFILE)
+        PROVISIONING_PROFILE_SPECIFIER: $(JOBLEY_IOS_RELEASE_PROFILE)
     info:
       path: Apps/iPhone/Info.plist
       properties:
-        CFBundleDisplayName: Jobsley
+        CFBundleDisplayName: Jobley
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         ITSAppUsesNonExemptEncryption: false
@@ -83,18 +83,18 @@ targets:
         NSAppTransportSecurity: { NSAllowsLocalNetworking: true }
 
 schemes:
-  JobsleyMac:
+  JobleyMac:
     build:
       targets:
-        JobsleyMac: all
+        JobleyMac: all
     run:
       config: Debug
     archive:
       config: Release
-  JobsleyPhone:
+  JobleyPhone:
     build:
       targets:
-        JobsleyPhone: all
+        JobleyPhone: all
     run:
       config: Debug
     archive:

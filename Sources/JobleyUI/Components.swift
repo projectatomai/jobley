@@ -1,5 +1,5 @@
 import SwiftUI
-import JobsleyKit
+import JobleyKit
 
 /// Labels for the API's enum values, from /api/meta (or the built-in copy until it loads).
 public struct Labels: Sendable {
@@ -221,15 +221,15 @@ public enum MailDraft {
         let body = """
         Hi \(contact.name),
 
-        Thank you for posting “\(job.title)” on Jobsley. We read every post before it goes on the board, and we couldn't publish this one yet:
+        Thank you for posting “\(job.title)” on Jobley. We read every post before it goes on the board, and we couldn't publish this one yet:
 
         \(reason)
 
-        If you can fix that, post it again at https://jobsley.ai/post/ and we'll read it again.
+        If you can fix that, post it again at https://jobley.ai/post/ and we'll read it again.
 
-        The Jobsley team
+        The Jobley team
         """
-        return url(to: [contact.email], subject: "Your Jobsley post: \(job.title)", body: body)
+        return url(to: [contact.email], subject: "Your Jobley post: \(job.title)", body: body)
     }
 
     public static func introduction(candidate: Candidate, job: Job, note: String) -> URL? {
@@ -245,7 +245,7 @@ public enum MailDraft {
 
         We'll leave you both to it.
 
-        The Jobsley team
+        The Jobley team
         """
         return url(to: [contact.email, candidate.email], subject: "Introduction: \(candidate.name) for \(job.title)", body: body)
     }

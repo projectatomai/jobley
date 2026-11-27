@@ -1,19 +1,19 @@
 import XCTest
-@testable import JobsleyKit
+@testable import JobleyKit
 
-/// The API client against the real API code, run by scripts/test-api.sh (jobsley-site's dev server
-/// on a fresh database seeded with five sample jobs). Skipped when JOBSLEY_TEST_BASE is not set.
+/// The API client against the real API code, run by scripts/test-api.sh (jobley-site's dev server
+/// on a fresh database seeded with five sample jobs). Skipped when JOBLEY_TEST_BASE is not set.
 final class APIClientTests: XCTestCase {
     var base: URL!
     var token: String!
 
     override func setUpWithError() throws {
         let env = ProcessInfo.processInfo.environment
-        guard let value = env["JOBSLEY_TEST_BASE"], let url = URL(string: value) else {
+        guard let value = env["JOBLEY_TEST_BASE"], let url = URL(string: value) else {
             throw XCTSkip("Run scripts/test-api.sh to test against the dev server.")
         }
         base = url
-        token = env["JOBSLEY_TEST_TOKEN"] ?? "dev-admin-token-not-for-production-0000"
+        token = env["JOBLEY_TEST_TOKEN"] ?? "dev-admin-token-not-for-production-0000"
     }
 
     var publicAPI: APIClient { APIClient(base: base, client: .iphone) }
@@ -38,7 +38,7 @@ final class APIClientTests: XCTestCase {
 
     func testMetaAndBoard() async throws {
         let meta = try await publicAPI.meta()
-        XCTAssertEqual(meta.name, "Jobsley")
+        XCTAssertEqual(meta.name, "Jobley")
         XCTAssertEqual(meta.categories["support"], "Customer support")
         XCTAssertEqual(meta.employmentTypes["full_time"], "Full time", "value → label maps keep their snake_case keys")
 

@@ -1,5 +1,5 @@
 import SwiftUI
-import JobsleyKit
+import JobleyKit
 
 /// One post under review: the post in full, the rules as a checklist ticked by hand, the decisions,
 /// notes and history. Used by the Mac desk and the iPhone Review tab.

@@ -1,6 +1,6 @@
 import Foundation
 
-/// STDIO MCP server, run as `Jobsley --mcp`. Every request carries `X-Client: mcp`.
+/// STDIO MCP server, run as `Jobley --mcp`. Every request carries `X-Client: mcp`.
 ///
 /// Agents may read the board and the review queue, read the house rules, tidy a post's wording and
 /// leave a review note. That is all. There is no tool to approve, send back, publish or unpublish,
@@ -88,8 +88,8 @@ public final class MCPServer: @unchecked Sendable {
             let asked = params["protocolVersion"] as? String ?? ""
             return success(id, ["protocolVersion": supported.contains(asked) ? asked : supported[0],
                                 "capabilities": ["tools": ["listChanged": false]],
-                                "serverInfo": ["name": "jobsley", "version": "0.1.0"],
-                                "instructions": "Jobsley is a job board where people decide. You can read the board and the review queue, tidy a post's wording and leave notes. You cannot approve, send back, publish or unpublish a post, and you never see candidates. Never rank, score or filter jobs or people."])
+                                "serverInfo": ["name": "jobley", "version": "0.1.0"],
+                                "instructions": "Jobley is a job board where people decide. You can read the board and the review queue, tidy a post's wording and leave notes. You cannot approve, send back, publish or unpublish a post, and you never see candidates. Never rank, score or filter jobs or people."])
         case "ping": return success(id, [:])
         case "tools/list": return success(id, ["tools": Self.tools.map(\.json)])
         case "tools/call":
@@ -97,7 +97,7 @@ public final class MCPServer: @unchecked Sendable {
             let args = params["arguments"] as? [String: Any] ?? [:]
             guard let tool = Self.tools.first(where: { $0.name == name }) else { return failure(id, -32602, "Unknown tool \(name).") }
             if tool.writes && !AgentSettings.allowsWrites(defaults) {
-                return success(id, text("Changes by agents are off. Ask the person to turn on “Let agents make changes” in Jobsley Settings → Agents.", isError: true))
+                return success(id, text("Changes by agents are off. Ask the person to turn on “Let agents make changes” in Jobley Settings → Agents.", isError: true))
             }
             do { return success(id, text(try await call(name, args))) }
             catch let error as APIError { return success(id, text(error.errorDescription ?? error.message, isError: true)) }

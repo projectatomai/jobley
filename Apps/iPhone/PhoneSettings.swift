@@ -1,6 +1,6 @@
 import SwiftUI
-import JobsleyKit
-import JobsleyUI
+import JobleyKit
+import JobleyUI
 
 struct PhoneSettings: View {
     @ObservedObject var curator: CuratorModel
@@ -27,15 +27,15 @@ struct PhoneSettings: View {
             Section {
                 SupportRows()
             } header: {
-                Text("Support Jobsley")
+                Text("Support Jobley")
             } footer: {
                 SupportFooter()
             }
             Section("About") {
                 LabeledContent("Version", value: "\(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "") (\(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? ""))")
                 Link("Source code (MIT)", destination: Engagement.Links.source)
-                Link("Privacy", destination: URL(string: "https://jobsley.ai/privacy/")!)
-                Link("What counts as a good job", destination: URL(string: "https://jobsley.ai/help/#rules")!)
+                Link("Privacy", destination: URL(string: "https://jobley.ai/privacy/")!)
+                Link("What counts as a good job", destination: URL(string: "https://jobley.ai/help/#rules")!)
             }
         }
         .navigationTitle("Settings")

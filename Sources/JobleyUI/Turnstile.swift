@@ -1,8 +1,8 @@
 import SwiftUI
 import WebKit
-import JobsleyKit
+import JobleyKit
 
-/// The result from jobsley.ai/app/turnstile/ (PRD "Turnstile from the apps").
+/// The result from jobley.ai/app/turnstile/ (PRD "Turnstile from the apps").
 public enum TurnstileResult: Equatable, Sendable {
     case token(String)
     case notNeeded

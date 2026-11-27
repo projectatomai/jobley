@@ -1,8 +1,8 @@
 import SwiftUI
-import JobsleyKit
-import JobsleyUI
+import JobleyKit
+import JobleyUI
 
-/// `Jobsley --mcp` runs the MCP server on stdin/stdout instead of the app.
+/// `Jobley --mcp` runs the MCP server on stdin/stdout instead of the app.
 @main
 enum Launcher {
     static func main() {
@@ -12,16 +12,16 @@ enum Launcher {
             done.wait()
             return
         }
-        JobsleyMacApp.main()
+        JobleyMacApp.main()
     }
 }
 
-struct JobsleyMacApp: App {
+struct JobleyMacApp: App {
     @StateObject private var desk = DeskModel()
     @StateObject private var updates = AppUpdates()
 
     var body: some Scene {
-        Window("Jobsley", id: "desk") {
+        Window("Jobley", id: "desk") {
             DeskView()
                 .environmentObject(desk)
                 .frame(minWidth: 1080, minHeight: 680)
@@ -69,10 +69,10 @@ final class DeskModel: ObservableObject {
         candidates = CandidatesModel { curator.api }
         moderators = ModeratorsModel { curator.api }
         #if DEBUG
-        if let start = ProcessInfo.processInfo.environment["JOBSLEY_SECTION"] { section = Self.section(named: start) }
-        selectedJobID = ProcessInfo.processInfo.environment["JOBSLEY_JOB"]
-        selectedCandidateID = ProcessInfo.processInfo.environment["JOBSLEY_CANDIDATE"]
-        showingReminder = ProcessInfo.processInfo.environment["JOBSLEY_SHOW_CARD"] == "1"
+        if let start = ProcessInfo.processInfo.environment["JOBLEY_SECTION"] { section = Self.section(named: start) }
+        selectedJobID = ProcessInfo.processInfo.environment["JOBLEY_JOB"]
+        selectedCandidateID = ProcessInfo.processInfo.environment["JOBLEY_CANDIDATE"]
+        showingReminder = ProcessInfo.processInfo.environment["JOBLEY_SHOW_CARD"] == "1"
         #endif
     }
 
@@ -103,7 +103,7 @@ final class DeskModel: ObservableObject {
         case .board:
             await board.reload()
             #if DEBUG
-            if ProcessInfo.processInfo.environment["JOBSLEY_JOB"] == "first" { selectedJobID = board.jobs.first?.id }
+            if ProcessInfo.processInfo.environment["JOBLEY_JOB"] == "first" { selectedJobID = board.jobs.first?.id }
             #endif
         case .candidates where curator.canSeeCandidates:
             await candidates.reload()

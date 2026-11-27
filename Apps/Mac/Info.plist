@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Jobsley</string>
+	<string>Jobley</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -32,8 +32,8 @@
 	<key>NSHumanReadableCopyright</key>
 	<string>© 2026 Protomota, LLC. Free and open source (MIT).</string>
 	<key>SUFeedURL</key>
-	<string>$(JOBSLEY_UPDATE_FEED)</string>
+	<string>$(JOBLEY_UPDATE_FEED)</string>
 	<key>SUPublicEDKey</key>
-	<string>$(JOBSLEY_UPDATE_PUBLIC_KEY)</string>
+	<string>$(JOBLEY_UPDATE_PUBLIC_KEY)</string>
 </dict>
 </plist>

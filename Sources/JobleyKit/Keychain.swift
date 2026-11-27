@@ -4,12 +4,12 @@ import Security
 /// The curator's or a moderator's API token. It lives only in the Keychain, never in defaults,
 /// files or MCP arguments. The MCP process (the same executable) reads it from here too.
 public enum TokenStore {
-    public static let service = "com.protomota.jobsley"
+    public static let service = "com.protomota.jobley"
     static let account = "api-token"
 
     /// Tests, screenshots and unsigned dev builds can pass the token in the environment instead.
     public static var environmentToken: String? {
-        let value = ProcessInfo.processInfo.environment["JOBSLEY_TOKEN"]
+        let value = ProcessInfo.processInfo.environment["JOBLEY_TOKEN"]
         return (value?.isEmpty ?? true) ? nil : value
     }
 

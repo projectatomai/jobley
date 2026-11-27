@@ -1,10 +1,10 @@
 import SwiftUI
 import StoreKit
-import JobsleyKit
-import JobsleyUI
+import JobleyKit
+import JobleyUI
 
 @main
-struct JobsleyPhoneApp: App {
+struct JobleyPhoneApp: App {
     @StateObject private var app = PhoneModel()
 
     var body: some Scene {
@@ -30,7 +30,7 @@ final class PhoneModel: ObservableObject {
         board = BoardModel(api: APIClient(client: .iphone))
         curator = CuratorModel(api: APIClient(client: .iphone, token: TokenStore.load()))
         #if DEBUG
-        if let start = ProcessInfo.processInfo.environment["JOBSLEY_TAB"], let tab = Tab(rawValue: start) { self.tab = tab }
+        if let start = ProcessInfo.processInfo.environment["JOBLEY_TAB"], let tab = Tab(rawValue: start) { self.tab = tab }
         #endif
     }
 }
@@ -124,7 +124,7 @@ struct BoardScreen: View {
         #if DEBUG
         .task {
             // Screenshot hooks: open the first job, or its "Put me forward" form.
-            guard let mode = ProcessInfo.processInfo.environment["JOBSLEY_OPEN"] else { return }
+            guard let mode = ProcessInfo.processInfo.environment["JOBLEY_OPEN"] else { return }
             while board.jobs.isEmpty { try? await Task.sleep(for: .milliseconds(200)) }
             DebugOpen.shared.mode = mode
             debugJob = board.jobs.first
@@ -260,7 +260,7 @@ struct ReviewScreen: View {
         .navigationDestination(for: String.self) { id in ReviewItemScreen(curator: curator, id: id, labels: labels) }
         #if DEBUG
         .task {
-            guard ProcessInfo.processInfo.environment["JOBSLEY_OPEN"] == "review" else { return }
+            guard ProcessInfo.processInfo.environment["JOBLEY_OPEN"] == "review" else { return }
             while curator.jobs(.pending).isEmpty { try? await Task.sleep(for: .milliseconds(200)) }
             reviewDebugID = curator.jobs(.pending).first?.id
         }

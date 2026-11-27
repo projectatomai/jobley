@@ -1,12 +1,12 @@
 import XCTest
-@testable import JobsleyKit
+@testable import JobleyKit
 
 final class EngagementTests: XCTestCase {
     var defaults: UserDefaults!
     var engagement: Engagement!
 
     override func setUp() {
-        defaults = UserDefaults(suiteName: "jobsley.tests.\(UUID().uuidString)")!
+        defaults = UserDefaults(suiteName: "jobley.tests.\(UUID().uuidString)")!
         engagement = Engagement(defaults: defaults)
     }
 
@@ -50,7 +50,7 @@ final class EngagementTests: XCTestCase {
         reachMilestone()
         engagement.neverShow(.reminder)
         XCTAssertFalse(engagement.claimReminder(now: .distantFuture))
-        XCTAssertTrue(defaults.bool(forKey: "jobsley.prompt.reminder.neverShow"))
+        XCTAssertTrue(defaults.bool(forKey: "jobley.prompt.reminder.neverShow"))
         XCTAssertTrue(engagement.claimReview(isProductionAppStore: true), "another prompt is not hidden by it")
     }
 
@@ -98,8 +98,8 @@ final class MCPServerTests: XCTestCase {
     var logURL: URL!
 
     override func setUp() {
-        defaults = UserDefaults(suiteName: "jobsley.mcp.\(UUID().uuidString)")!
-        logURL = FileManager.default.temporaryDirectory.appending(path: "jobsley-agent-log-\(UUID().uuidString).json")
+        defaults = UserDefaults(suiteName: "jobley.mcp.\(UUID().uuidString)")!
+        logURL = FileManager.default.temporaryDirectory.appending(path: "jobley-agent-log-\(UUID().uuidString).json")
     }
 
     func server(base: URL = URL(string: "http://localhost:1")!, token: String? = "t") -> MCPServer {
@@ -140,8 +140,8 @@ final class MCPServerTests: XCTestCase {
     /// Against the dev server: the queue never shows contact details, and a tidy is logged.
     func testQueueHidesContactAndTidyIsLogged() async throws {
         let env = ProcessInfo.processInfo.environment
-        guard let value = env["JOBSLEY_TEST_BASE"], let base = URL(string: value) else { throw XCTSkip("Run scripts/test-api.sh.") }
-        let token = env["JOBSLEY_TEST_TOKEN"] ?? "dev-admin-token-not-for-production-0000"
+        guard let value = env["JOBLEY_TEST_BASE"], let base = URL(string: value) else { throw XCTSkip("Run scripts/test-api.sh.") }
+        let token = env["JOBLEY_TEST_TOKEN"] ?? "dev-admin-token-not-for-production-0000"
         var draft = JobDraft()
         draft.title = "Warehouse Lead"; draft.company = "Northbank Supply"; draft.location = "Leeds"
         draft.workplace = "onsite"; draft.employmentType = "full_time"; draft.category = "operations"

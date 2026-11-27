@@ -6,7 +6,7 @@ import Foundation
 /// - the direct-download Mac app shows the reminder card after five, only while idle, then at most
 ///   once every seven days, until every one of its actions is checked or the person picks
 ///   "Don't show again". "Later" hides it until the next interval.
-/// Jobsley is free: no tips, no purchases, no paid support.
+/// Jobley is free: no tips, no purchases, no paid support.
 public struct Engagement {
     public enum Action: String, CaseIterable, Identifiable, Sendable {
         case share, feedback, rate, newsletter, lab, apps
@@ -19,21 +19,21 @@ public struct Engagement {
     public static let milestone = 5
     public static let interval: TimeInterval = 7 * 24 * 60 * 60
 
-    public static let countKey = "jobsley.engagement.count"
-    public static let clickedKey = "jobsley.engagement.clicked"
-    public static let presentedKey = "jobsley.prompt.reminder.presentedAt"
-    public static let reviewRequestedKey = "jobsley.engagement.reviewRequested"
-    public static func neverShowKey(_ prompt: Prompt) -> String { "jobsley.prompt.\(prompt.rawValue).neverShow" }
+    public static let countKey = "jobley.engagement.count"
+    public static let clickedKey = "jobley.engagement.clicked"
+    public static let presentedKey = "jobley.prompt.reminder.presentedAt"
+    public static let reviewRequestedKey = "jobley.engagement.reviewRequested"
+    public static func neverShowKey(_ prompt: Prompt) -> String { "jobley.prompt.\(prompt.rawValue).neverShow" }
 
     public enum Links {
-        public static let website = URL(string: "https://jobsley.ai/")!
-        public static let feedback = URL(string: "https://protomota.com/apps?app=jobsley#feedback")!
+        public static let website = URL(string: "https://jobley.ai/")!
+        public static let feedback = URL(string: "https://protomota.com/apps?app=jobley#feedback")!
         public static let newsletter = URL(string: "https://newsletter.protomota.com")!
         public static let lab = URL(string: "https://lab.protomota.com")!
         public static let apps = URL(string: "https://protomota.com/apps")!
         /// Support is our Discord only, and it is free.
         public static let discord = URL(string: "https://discord.gg/FMfeU8cypS")!
-        public static let source = URL(string: "https://github.com/protomota/jobsley")!
+        public static let source = URL(string: "https://github.com/protomota/jobley")!
     }
 
     public let defaults: UserDefaults

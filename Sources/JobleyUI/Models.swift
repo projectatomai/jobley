@@ -1,7 +1,7 @@
 import SwiftUI
-import JobsleyKit
+import JobleyKit
 
-/// The public board: search, filters and "load more", exactly as jobsley.ai/jobs/ shows it.
+/// The public board: search, filters and "load more", exactly as jobley.ai/jobs/ shows it.
 @MainActor
 public final class BoardModel: ObservableObject {
     @Published public var query = ""
@@ -53,7 +53,7 @@ public final class BoardModel: ObservableObject {
 /// Jobs saved on this device (iPhone). Kept as the job itself so the list works offline.
 @MainActor
 public final class SavedJobs: ObservableObject {
-    static let key = "jobsley.savedJobs"
+    static let key = "jobley.savedJobs"
     @Published public private(set) var jobs: [Job]
     let defaults: UserDefaults
 

@@ -3,7 +3,7 @@ import Foundation
 /// "Let agents make changes" and the log of every change an agent made. The app and the MCP process
 /// (the same executable run with --mcp) share the standard defaults and this log file.
 public enum AgentSettings {
-    public static let allowWritesKey = "jobsley.agents.allowWrites"
+    public static let allowWritesKey = "jobley.agents.allowWrites"
 
     public static func allowsWrites(_ defaults: UserDefaults = .standard) -> Bool { defaults.bool(forKey: allowWritesKey) }
     public static func setAllowsWrites(_ value: Bool, _ defaults: UserDefaults = .standard) { defaults.set(value, forKey: allowWritesKey) }
@@ -20,8 +20,8 @@ public struct AgentLogEntry: Codable, Hashable, Identifiable, Sendable {
 
 public enum AgentLog {
     public static var fileURL: URL {
-        if let path = ProcessInfo.processInfo.environment["JOBSLEY_AGENT_LOG"] { return URL(fileURLWithPath: path) }
-        let folder = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appending(path: "Jobsley")
+        if let path = ProcessInfo.processInfo.environment["JOBLEY_AGENT_LOG"] { return URL(fileURLWithPath: path) }
+        let folder = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appending(path: "Jobley")
         return folder.appending(path: "agent-log.json")
     }
 

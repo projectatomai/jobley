@@ -1,8 +1,8 @@
 import SwiftUI
-import JobsleyKit
+import JobleyKit
 
 /// The house Standard Settings set: rating, the reminder card, share, feedback, newsletter, Join the
-/// Lab, more free apps and free support in our Discord. Jobsley is free: no tips, no purchases.
+/// Lab, more free apps and free support in our Discord. Jobley is free: no tips, no purchases.
 @MainActor
 public final class EngagementModel: ObservableObject {
     public static let shared = EngagementModel()
@@ -34,7 +34,7 @@ public struct SupportCard: View {
     public var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(alignment: .top, spacing: 14) {
-                JobsleyMark(size: 44)
+                JobleyMark(size: 44)
                 VStack(alignment: .leading, spacing: 4) {
                     Text("FREE AND OPEN SOURCE").font(.caption.weight(.bold)).tracking(1.3).foregroundStyle(Theme.muted)
                     Text("Free software.\nKept going by people.").font(Theme.display(24)).foregroundStyle(Theme.ink)
@@ -46,12 +46,12 @@ public struct SupportCard: View {
             ScrollView {
                 VStack(spacing: 8) {
                     ShareLink(item: Engagement.Links.website) {
-                        row("Share Jobsley", "Help someone find a good job", "square.and.arrow.up", .share)
+                        row("Share Jobley", "Help someone find a good job", "square.and.arrow.up", .share)
                     }
                     .simultaneousGesture(TapGesture().onEnded { model.record(.share) })
                     .accessibilityIdentifier("supportShare")
                     action("Send Feedback", "Tell us what to fix or add", "bubble.left.and.bubble.right", .feedback, Engagement.Links.feedback)
-                    action("Rate Jobsley", "Share your experience", "star", .rate, Engagement.Links.feedback)
+                    action("Rate Jobley", "Share your experience", "star", .rate, Engagement.Links.feedback)
                     action("Join the Newsletter", "What we're building, once in a while", "envelope", .newsletter, Engagement.Links.newsletter)
                     action("Join the Lab", "Our community on Discord", "person.3", .lab, Engagement.Links.lab)
                     action("More Free Apps by Protomota", "Explore more free apps from our studio", "square.grid.2x2", .apps, Engagement.Links.apps)
@@ -59,7 +59,7 @@ public struct SupportCard: View {
                 .buttonStyle(.plain)
             }
             .scrollBounceBehavior(.basedOnSize)
-            Text("Jobsley is free. Sharing it, rating it and sending feedback help the most.")
+            Text("Jobley is free. Sharing it, rating it and sending feedback help the most.")
                 .font(.footnote).foregroundStyle(Theme.muted)
                 .padding(.top, 14)
             // "Don't show again" sits far left, small and readable; "Later" is the large pill far right.
@@ -131,7 +131,7 @@ public struct SupportRows: View {
                 .accessibilityIdentifier("settingsRate")
             Button { showingCard = true } label: { label("Share or send feedback", "heart") }
                 .accessibilityIdentifier("settingsCard")
-            ShareLink(item: Engagement.Links.website) { label("Share Jobsley", "square.and.arrow.up") }
+            ShareLink(item: Engagement.Links.website) { label("Share Jobley", "square.and.arrow.up") }
                 .simultaneousGesture(TapGesture().onEnded { model.record(.share) })
             Button { visit(.feedback, Engagement.Links.feedback) } label: { label("Send Feedback", "bubble.left.and.bubble.right") }
             Button { visit(.newsletter, Engagement.Links.newsletter) } label: { label("Newsletter", "envelope") }
@@ -173,7 +173,7 @@ public struct SupportRows: View {
 public struct SupportFooter: View {
     public init() {}
     public var body: some View {
-        Text("Jobsley is free and open source (MIT). Sharing it, rating it and sending feedback help the most.")
+        Text("Jobley is free and open source (MIT). Sharing it, rating it and sending feedback help the most.")
             .font(.footnote).foregroundStyle(Theme.muted)
     }
 }

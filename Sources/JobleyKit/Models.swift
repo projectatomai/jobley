@@ -1,6 +1,6 @@
 import Foundation
 
-// The shapes of the Jobsley API (PRD section 7). Keys are mapped by hand: the API's value → label
+// The shapes of the Jobley API (PRD section 7). Keys are mapped by hand: the API's value → label
 // maps (workplaces, categories) must keep their snake_case keys, so no automatic key strategy is used.
 
 public struct Pay: Codable, Hashable, Sendable {
@@ -103,7 +103,7 @@ public struct Meta: Codable, Sendable {
 
     /// Labels used before /api/meta has loaded, and by the MCP server. They match src/config.js.
     public static let fallback = Meta(
-        name: "Jobsley", site: "https://jobsley.ai", turnstileSiteKey: nil,
+        name: "Jobley", site: "https://jobley.ai", turnstileSiteKey: nil,
         workplaces: ["remote": "Remote", "hybrid": "Hybrid", "onsite": "On site"],
         employmentTypes: ["full_time": "Full time", "part_time": "Part time", "contract": "Contract", "temporary": "Temporary", "internship": "Internship"],
         categories: ["engineering": "Engineering", "design": "Design", "product": "Product", "data": "Data", "marketing": "Marketing",

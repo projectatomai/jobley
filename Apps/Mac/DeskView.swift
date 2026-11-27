@@ -1,6 +1,6 @@
 import SwiftUI
-import JobsleyKit
-import JobsleyUI
+import JobleyKit
+import JobleyUI
 
 struct DeskView: View {
     @EnvironmentObject var desk: DeskModel
@@ -78,7 +78,7 @@ struct DeskColumns: View {
         .scrollContentBackground(.hidden)
         .background(Theme.surface2)
         .safeAreaInset(edge: .bottom) { signedInFooter }
-        .navigationTitle("Jobsley")
+        .navigationTitle("Jobley")
     }
 
     func count(_ queue: CuratorModel.Queue) -> Int {
@@ -88,7 +88,7 @@ struct DeskColumns: View {
 
     var signedInFooter: some View {
         HStack(spacing: 8) {
-            JobsleyMark(size: 22)
+            JobleyMark(size: 22)
             VStack(alignment: .leading, spacing: 0) {
                 Text(curator.me.map { $0.isCurator ? "Curator" : "Moderator · \($0.name)" } ?? "Not signed in")
                     .font(.caption.weight(.semibold))
@@ -219,7 +219,7 @@ struct SignInPanel: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            JobsleyMark(size: 48)
+            JobleyMark(size: 48)
             Text("The curator's desk").font(Theme.display(26))
             Text("Paste your curator or moderator token to read the review queue. It's kept in your Mac's Keychain.")
                 .foregroundStyle(Theme.ink2).fixedSize(horizontal: false, vertical: true)

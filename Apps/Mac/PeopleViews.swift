@@ -1,6 +1,6 @@
 import SwiftUI
-import JobsleyKit
-import JobsleyUI
+import JobleyKit
+import JobleyUI
 
 /// Candidates: per job or "any job", oldest first. People mark them reviewed or declined and make
 /// introductions themselves. There is no score, rank or match anywhere.

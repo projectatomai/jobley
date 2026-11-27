@@ -1,6 +1,6 @@
 import SwiftUI
-import JobsleyKit
-import JobsleyUI
+import JobleyKit
+import JobleyUI
 
 struct MacSettings: View {
     @ObservedObject var updates: AppUpdates
@@ -45,7 +45,7 @@ struct AccountForm: View {
             } header: { Text("Token") } footer: { Text("Kept in your Mac's Keychain, never in a file or sent to an agent.") }
             Section {
                 TextField("Server", text: $server, prompt: Text(APIClient.productionBase.absoluteString))
-            } header: { Text("Server") } footer: { Text("Leave empty for Jobsley. Restart the app after changing it.") }
+            } header: { Text("Server") } footer: { Text("Leave empty for Jobley. Restart the app after changing it.") }
         }
         .formStyle(.grouped)
     }
@@ -56,7 +56,7 @@ struct AgentSettingsTab: View {
     @AppStorage(AgentSettings.allowWritesKey) private var allowWrites = false
     @State private var log: [AgentLogEntry] = []
 
-    var command: String { (Bundle.main.executablePath ?? "/Applications/Jobsley.app/Contents/MacOS/Jobsley") + " --mcp" }
+    var command: String { (Bundle.main.executablePath ?? "/Applications/Jobley.app/Contents/MacOS/Jobley") + " --mcp" }
 
     var body: some View {
         Form {
@@ -68,7 +68,7 @@ struct AgentSettingsTab: View {
             Section("Connect an agent") {
                 Text(command).font(Theme.mono(11)).textSelection(.enabled)
                 Button("Copy command") { Clipboard.copy(command) }
-                Link("How to set it up", destination: URL(string: "https://jobsley.ai/mcp/")!)
+                Link("How to set it up", destination: URL(string: "https://jobley.ai/mcp/")!)
             }
             Section("What agents changed") {
                 if log.isEmpty { Text("Nothing yet.").foregroundStyle(.secondary) }

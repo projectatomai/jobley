@@ -1,7 +1,7 @@
 import SwiftUI
-import JobsleyKit
+import JobleyKit
 
-/// The "Noticeboard" direction from jobsley.ai: paper cream, forest green, a marigold seal.
+/// The "Noticeboard" direction from jobley.ai: paper cream, forest green, a marigold seal.
 /// The values are the site's `:root` tokens in assets/site.css, light and dark.
 public enum Theme {
     public static let background = Color(light: 0xfaf6ee, dark: 0x0d1511)
@@ -43,8 +43,8 @@ public extension Color {
     }
 }
 
-/// The app mark: a job card with an approval seal (jobsley-site/mark.svg), drawn natively.
-public struct JobsleyMark: View {
+/// The app mark: a job card with an approval seal (jobley-site/mark.svg), drawn natively.
+public struct JobleyMark: View {
     var size: CGFloat
     public init(size: CGFloat = 28) { self.size = size }
     public var body: some View {

@@ -1,6 +1,6 @@
 import Foundation
 
-/// What counts as a good job (PRD section 4, the same list as jobsley.ai/help/#rules). A person
+/// What counts as a good job (PRD section 4, the same list as jobley.ai/help/#rules). A person
 /// reads every post against it and ticks each rule by hand; nothing here checks a post automatically.
 public enum HouseRules {
     public struct Rule: Identifiable, Hashable, Sendable {

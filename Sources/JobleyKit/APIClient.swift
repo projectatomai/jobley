@@ -107,7 +107,7 @@ public struct JobEdit: Equatable, Sendable {
     }
 }
 
-/// The Jobsley API (PRD section 7). Public calls need no token; admin calls send
+/// The Jobley API (PRD section 7). Public calls need no token; admin calls send
 /// `Authorization: Bearer <token>` and `X-Client`.
 public struct APIClient: Sendable {
     public let base: URL
@@ -115,13 +115,13 @@ public struct APIClient: Sendable {
     public let token: String?
     let session: URLSession
 
-    /// Production until jobsley.ai is connected. `JOBSLEY_API_BASE` (tests, local work) and the
+    /// Production until jobley.ai is connected. `JOBLEY_API_BASE` (tests, local work) and the
     /// "Server" setting override it.
-    public static let productionBase = URL(string: "https://jobsley.pages.dev")!
-    public static let serverDefaultsKey = "jobsley.server"
+    public static let productionBase = URL(string: "https://jobley.ai")!
+    public static let serverDefaultsKey = "jobley.server"
 
     public static var configuredBase: URL {
-        if let env = ProcessInfo.processInfo.environment["JOBSLEY_API_BASE"], let url = URL(string: env) { return url }
+        if let env = ProcessInfo.processInfo.environment["JOBLEY_API_BASE"], let url = URL(string: env) { return url }
         if let saved = UserDefaults.standard.string(forKey: serverDefaultsKey), let url = URL(string: saved), url.scheme != nil { return url }
         return productionBase
     }
@@ -307,16 +307,16 @@ public struct APIClient: Sendable {
     func perform<T: Decodable>(_ request: URLRequest) async throws -> T {
         let data: Data, response: URLResponse
         do { (data, response) = try await session.data(for: request) }
-        catch { throw APIError(code: "offline", message: "We couldn't reach Jobsley. Check your connection and try again.") }
+        catch { throw APIError(code: "offline", message: "We couldn't reach Jobley. Check your connection and try again.") }
         let status = (response as? HTTPURLResponse)?.statusCode ?? 0
         guard (200..<300).contains(status) else { throw Self.error(from: data, status: status) }
         do { return try JSONDecoder().decode(T.self, from: data) }
-        catch { throw APIError(code: "bad_reply", message: "Jobsley sent a reply we couldn't read.", httpStatus: status) }
+        catch { throw APIError(code: "bad_reply", message: "Jobley sent a reply we couldn't read.", httpStatus: status) }
     }
 
     static func error(from data: Data, status: Int) -> APIError {
         guard let reply = try? JSONDecoder().decode(ErrorReply.self, from: data) else {
-            return APIError(code: "http_\(status)", message: "Jobsley answered with an error (\(status)). Please try again.", httpStatus: status)
+            return APIError(code: "http_\(status)", message: "Jobley answered with an error (\(status)). Please try again.", httpStatus: status)
         }
         return APIError(code: reply.error, message: reply.message, fields: reply.fields ?? [:], status: reply.status, httpStatus: status)
     }

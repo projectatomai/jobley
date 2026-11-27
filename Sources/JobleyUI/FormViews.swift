@@ -1,7 +1,7 @@
 import SwiftUI
-import JobsleyKit
+import JobleyKit
 
-/// Search and the three filters, as on jobsley.ai/jobs/.
+/// Search and the three filters, as on jobley.ai/jobs/.
 public struct BoardFilters: View {
     @ObservedObject var board: BoardModel
     public init(board: BoardModel) { self.board = board }
@@ -86,7 +86,7 @@ public struct PutMeForwardForm: View {
                     field("Link to your resume (optional)", $draft.resumeURL, "resume_url")
                 } header: { Text("Your work") }
                 Section {
-                    Toggle("I agree that Jobsley may share these details with the people hiring when a person introduces me.", isOn: $draft.consent)
+                    Toggle("I agree that Jobley may share these details with the people hiring when a person introduces me.", isOn: $draft.consent)
                     errorText("consent")
                     if TurnstileGate.isNeeded(for: api.base) {
                         TurnstileView(page: api.turnstilePage, onResult: gate.receive).id(gate.generation)

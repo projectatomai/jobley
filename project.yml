@@ -51,7 +51,7 @@ targets:
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSApplicationCategoryType: public.app-category.business
         ITSAppUsesNonExemptEncryption: false
-        NSHumanReadableCopyright: "A Project ATOM project. Free and open source under the MIT license."
+        NSHumanReadableCopyright: "A Project ATOM project. Free and open source, public domain (Unlicense)."
         SUFeedURL: $(JOBLEY_UPDATE_FEED)
         SUPublicEDKey: $(JOBLEY_UPDATE_PUBLIC_KEY)
         NSAppTransportSecurity: { NSAllowsLocalNetworking: true }

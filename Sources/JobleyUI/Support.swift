@@ -169,7 +169,7 @@ public struct SupportRows: View {
 public struct SupportFooter: View {
     public init() {}
     public var body: some View {
-        Text("A Project ATOM project. Jobley is free and open source (MIT). Sharing it, rating it and sending feedback help the most.")
+        Text("A Project ATOM project. Jobley is free and open source, public domain (Unlicense). Sharing it, rating it and sending feedback help the most.")
             .font(.footnote).foregroundStyle(Theme.muted)
     }
 }

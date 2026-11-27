@@ -33,7 +33,7 @@ struct PhoneSettings: View {
             }
             Section("About") {
                 LabeledContent("Version", value: "\(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "") (\(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? ""))")
-                Link("Source code (MIT)", destination: Engagement.Links.source)
+                Link("Source code (public domain, Unlicense)", destination: Engagement.Links.source)
                 Link("Privacy", destination: URL(string: "https://jobley.ai/privacy/")!)
                 Link("What counts as a good job", destination: URL(string: "https://jobley.ai/help/#rules")!)
             }

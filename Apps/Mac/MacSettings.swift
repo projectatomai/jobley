@@ -93,7 +93,7 @@ struct SupportSettings: View {
             Section { SupportRows() } footer: { SupportFooter() }
             Section("About") {
                 LabeledContent("Version", value: "\(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "") (\(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? ""))")
-                Link("Source code (MIT)", destination: Engagement.Links.source)
+                Link("Source code (public domain, Unlicense)", destination: Engagement.Links.source)
                 if updates.isAvailable { CheckForUpdatesButton(updates: updates) }
             }
             Section { AtomProductPill().frame(maxWidth: .infinity) }

@@ -141,7 +141,7 @@ public struct SupportRows: View {
         .sheet(isPresented: $showingCard) {
             SupportCard(model: model) { showingCard = false }
                 #if os(macOS)
-                .frame(width: 520, height: 640)
+                .frame(width: 520, height: 500)
                 #else
                 .presentationDetents([.large])
                 #endif

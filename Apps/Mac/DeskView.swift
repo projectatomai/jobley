@@ -41,7 +41,7 @@ struct DeskColumns: View {
             desk.considerReminder()
         }
         .sheet(isPresented: $desk.showingReminder) {
-            SupportCard { desk.showingReminder = false }.frame(width: 520, height: 640)
+            SupportCard { desk.showingReminder = false }.frame(width: 520, height: 500)
         }
         .alert("Something went wrong", isPresented: Binding(get: { curator.error != nil }, set: { if !$0 { curator.error = nil } })) {
             Button("OK") { curator.error = nil }

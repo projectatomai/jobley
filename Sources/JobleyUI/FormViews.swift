@@ -153,7 +153,7 @@ public struct PostJobForm: View {
         if let posted {
             VStack(alignment: .leading, spacing: 16) {
                 Confirmation(title: "Thank you. Your post is waiting for a person.",
-                             detail: "It's in the review queue as \(posted.id). If it's a good job it will appear on the board. If not, we'll write to you with the reason.",
+                             detail: "\(HouseRules.guarantee) It's in the review queue as \(posted.id). If it's a good job it will appear on the board. If not, we'll write to you with the reason.",
                              done: onDone)
                 VStack(alignment: .leading, spacing: 6) {
                     Text("Keep this. It's the only way to take the job down yourself when it's filled. We can't show it again.")
@@ -176,11 +176,11 @@ public struct PostJobForm: View {
                     field("Location", $draft.location, "location")
                 }
                 Section {
-                    field("Lowest", $draft.payMin, "pay_min")
-                    field("Highest", $draft.payMax, "pay_max")
+                    field("Lowest, such as 100", $draft.payMin, "pay_min")
+                    field("Highest, such as 140", $draft.payMax, "pay_max")
                     Picker("Per", selection: $draft.payPeriod) { ForEach(Meta.payPeriodOrder, id: \.self) { Text($0).tag($0) } }
                     field("Currency", $draft.payCurrency, "pay_currency")
-                } header: { Text("Pay") } footer: { Text("A real range is required. “Competitive” is not a number.") }
+                } header: { Text("Pay") } footer: { Text("We publish jobs that pay \(HouseRules.payFloorShort) (or the same in local currency), by the hour or salaried, full or part time, with or without benefits. Give a lowest and a highest figure.") }
                 Section("Description") {
                     TextField("What the person would do, with whom, where and when", text: $draft.description, axis: .vertical).lineLimit(5...14)
                     errorText("description")
@@ -201,7 +201,7 @@ public struct PostJobForm: View {
                     }
                     .buttonStyle(PrimaryButtonStyle())
                     .disabled(sending || (TurnstileGate.isNeeded(for: api.base) && !gate.isReady))
-                } footer: { Text("Free. No account. A person reads every post against the rules.") }
+                } footer: { Text("Free. No account. \(HouseRules.guarantee)") }
             }
             .formStyle(.grouped)
         }
@@ -236,6 +236,10 @@ public struct PostJobForm: View {
     func send() async {
         sending = true; error = nil
         defer { sending = false }
+        if HouseRules.belowPayFloor(min: Int(draft.payMin.filter(\.isNumber)), period: draft.payPeriod, currency: draft.payCurrency) {
+            error = APIError(code: "invalid", message: "Please fix the marked fields.", fields: ["pay_min": HouseRules.payFloorMessage])
+            return
+        }
         do { posted = try await api.post(draft, turnstileToken: gate.token) }
         catch let failure as APIError { error = failure; gate.reset() }
         catch {}

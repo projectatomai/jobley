@@ -131,10 +131,20 @@ final class MCPServerTests: XCTestCase {
         XCTAssertTrue(AgentLog.entries(at: logURL).isEmpty)
     }
 
+    func testPayFloorMatchesTheServer() {
+        XCTAssertTrue(HouseRules.belowPayFloor(min: 99, period: "hour", currency: "USD"))
+        XCTAssertFalse(HouseRules.belowPayFloor(min: 100, period: "hour", currency: "USD"))
+        XCTAssertTrue(HouseRules.belowPayFloor(min: 207_999, period: "year", currency: "USD"))
+        XCTAssertFalse(HouseRules.belowPayFloor(min: 4000, period: "week", currency: "usd"))
+        XCTAssertFalse(HouseRules.belowPayFloor(min: 41_000, period: "year", currency: "GBP"))
+        XCTAssertEqual(HouseRules.payFloorMessage, "Pay must be at least $100 an hour, or $208,000 a year full time.")
+    }
+
     func testHouseRules() async {
         let result = await call(server(), "get_house_rules")
         XCTAssertFalse(result.isError)
-        XCTAssertTrue(result.text.contains("A real pay range, shown."))
+        XCTAssertTrue(result.text.contains("Fair pay, shown."))
+        XCTAssertTrue(result.text.contains(HouseRules.guarantee))
     }
 
     /// Against the dev server: the queue never shows contact details, and a tidy is logged.

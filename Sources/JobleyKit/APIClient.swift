@@ -30,7 +30,7 @@ public struct APIError: Error, LocalizedError, Equatable, Sendable {
 public struct JobDraft: Equatable, Sendable {
     public var title = "", company = "", companyURL = "", location = ""
     public var workplace = "", employmentType = "", category = ""
-    public var payMin = "", payMax = "", payPeriod = "year", payCurrency = "USD"
+    public var payMin = "", payMax = "", payPeriod = "hour", payCurrency = "USD"
     public var description = "", applyURL = "", contactName = "", contactEmail = ""
 
     public init() {}

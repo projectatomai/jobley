@@ -174,18 +174,20 @@ public struct SupportFooter: View {
     }
 }
 
-/// The shared "A Project ATOM project" brand pill, copied from Bucksley: black capsule, the atom
-/// lockup (AtomCredit in each app's asset catalog), white semibold label.
+/// The shared "A Project ATOM project" brand pill: black capsule, the atom icon (AtomIcon in each
+/// app's asset catalog), white semibold label.
 public struct AtomProductPill: View {
     public init() {}
     public var body: some View {
         Link(destination: URL(string: "https://projectatom.ai/")!) {
-            HStack(spacing: 10) {
-                Image("AtomCredit")
+            HStack(spacing: 9) {
+                Image("AtomIcon")
                     .renderingMode(.original)
                     .resizable()
                     .scaledToFit()
-                    .frame(width: 46, height: 20)
+                    .frame(width: 24, height: 24)
+                    .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous).strokeBorder(.white.opacity(0.12), lineWidth: 1))
                     .accessibilityHidden(true)
                 Text("A Project ATOM project")
                     .font(.system(size: 13.5, weight: .semibold))

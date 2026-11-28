@@ -1,17 +1,17 @@
 {
   "images": [
     {
-      "filename": "atom-credit@1x.png",
+      "filename": "atom-icon@1x.png",
       "idiom": "universal",
       "scale": "1x"
     },
     {
-      "filename": "atom-credit@2x.png",
+      "filename": "atom-icon@2x.png",
       "idiom": "universal",
       "scale": "2x"
     },
     {
-      "filename": "atom-credit@3x.png",
+      "filename": "atom-icon@3x.png",
       "idiom": "universal",
       "scale": "3x"
     }

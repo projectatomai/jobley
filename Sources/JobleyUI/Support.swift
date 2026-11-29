@@ -179,7 +179,7 @@ public struct SupportFooter: View {
 public struct AtomProductPill: View {
     public init() {}
     public var body: some View {
-        Link(destination: URL(string: "https://projectatom.ai/")!) {
+        Link(destination: URL(string: "https://jobley.ai/volunteer/")!) {
             HStack(spacing: 9) {
                 Image("AtomIcon")
                     .renderingMode(.original)
@@ -189,7 +189,7 @@ public struct AtomProductPill: View {
                     .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
                     .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous).strokeBorder(.white.opacity(0.12), lineWidth: 1))
                     .accessibilityHidden(true)
-                Text("A Project ATOM project")
+                Text("Help build Project ATOM")
                     .font(.system(size: 13.5, weight: .semibold))
                     .lineLimit(1)
                 Image(systemName: "arrow.up.right")
@@ -208,7 +208,7 @@ public struct AtomProductPill: View {
         .buttonStyle(.plain)
         .accessibilityIdentifier("settings.atomProduct")
         #if os(macOS)
-        .help("Visit projectatom.ai")
+        .help("Explore Project ATOM volunteer work")
         #endif
     }
 }

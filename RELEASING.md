@@ -4,7 +4,7 @@ Two pipelines, both scripted, both also runnable from GitHub Actions.
 
 | What | Script | GitHub workflow | Where it lands |
 |---|---|---|---|
-| Mac app (direct download + auto-update) | `scripts/release-mac.sh <version> --notes "…" [--publish]` | **Mac release** (`mac-release.yml`, run manually) | `jobley.ai/downloads/Jobley-<version>.dmg` (R2 bucket `jobley-downloads`) and the Sparkle feed `jobley.ai/appcast.xml`, via `protomota/jobley-site` main → Cloudflare Pages |
+| Mac app (direct download + auto-update) | `scripts/release-mac.sh <version> --notes "…" [--publish]` | **Mac release** (`mac-release.yml`, run manually) | `jobley.ai/downloads/Jobley-<version>.dmg` (R2 bucket `jobley-downloads`) and the Sparkle feed `jobley.ai/appcast.xml`, via `projectatomai/jobley-site` main → Cloudflare Pages |
 | iPhone app (TestFlight) | `scripts/release-ios.sh [--build N]` | **TestFlight** (`testflight.yml`, run manually) | App Store Connect app 6840041303, internal group "Jobley Internal" |
 
 Every push to main also runs **Checks** (`checks.yml`): package tests plus unsigned Mac and iPhone builds.
@@ -52,7 +52,7 @@ Secrets Manager (`INKSPRING_ASC_UPLOAD_KEY_ID`, `_ISSUER_ID`, `_PRIVATE_KEY`; ov
 |---|---|---|
 | `APPLE_API_KEY`, `APPLE_API_KEY_ID`, `APPLE_API_ISSUER` | Mac release | Notarization key (.p8 text), key ID, issuer ID |
 | `JOBLEY_SPARKLE_EDDSA_PRIVATE_KEY` | Mac release | `generate_keys --account com.protomota.jobley -x key.txt` |
-| `SITE_REPO_TOKEN` | Mac release | Fine-grained token with Contents read/write on protomota/jobley-site |
+| `SITE_REPO_TOKEN` | Mac release | Fine-grained token with Contents read/write on projectatomai/jobley-site |
 | `DEVELOPER_ID_P12_BASE64`, `DEVELOPER_ID_P12_PASSWORD` | Mac release | Developer ID Application certificate + key exported as .p12 |
 | `ASC_UPLOAD_KEY`, `ASC_UPLOAD_KEY_ID`, `ASC_UPLOAD_ISSUER` | TestFlight | App Store Connect upload key (Admin or App Manager) |
 | `DISTRIBUTION_P12_BASE64`, `DISTRIBUTION_P12_PASSWORD` | TestFlight | Apple Distribution certificate + key exported as .p12 |

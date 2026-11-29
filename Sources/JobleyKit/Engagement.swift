@@ -30,7 +30,7 @@ public struct Engagement {
         /// Feedback and free support both go to the Project ATOM feedback form.
         public static let feedback = URL(string: "https://projectatom.ai/apps?app=jobley#feedback")!
         public static let apps = URL(string: "https://projectatom.ai/apps")!
-        public static let source = URL(string: "https://github.com/protomota/jobley")!
+        public static let source = URL(string: "https://github.com/projectatomai/jobley")!
     }
 
     public let defaults: UserDefaults

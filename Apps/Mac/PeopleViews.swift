@@ -216,6 +216,8 @@ struct ModeratorsView: View {
                         Spacer()
                         if moderator.active {
                             Toggle("Candidates", isOn: Binding(get: { moderator.canSeeCandidates }, set: { value in Task { await model.setAccess(moderator, value) } }))
+                            Button("Setup link") { Task { await model.makeSetupLink(moderator) } }
+                                .help("A new one-time link to add a passkey, for a moderator setting up or one who lost theirs")
                             Button("Revoke", role: .destructive) { Task { await model.revoke(moderator) } }
                         } else {
                             Text("Revoked").foregroundStyle(.secondary)
@@ -226,23 +228,20 @@ struct ModeratorsView: View {
         }
         .navigationTitle("Moderators")
         .task { await model.reload() }
-        .sheet(item: $model.newToken) { made in
+        .sheet(item: $model.newSetupLink) { made in
             VStack(alignment: .leading, spacing: 14) {
-                Text("\(made.moderator.name) is a moderator").font(Theme.display(22))
-                Text("Send them this token yourself. We show it once; only a fingerprint of it is kept.").foregroundStyle(Theme.ink2)
-                Text(made.token).font(Theme.mono(12)).textSelection(.enabled).padding(10)
+                Text("A passkey setup link for \(made.name)").font(Theme.display(22))
+                Text("Send it to them yourself. They open Jobley, choose Add a passkey and paste it. It works once, until \(APIDate.full(made.link.expiresAt)), and we show it only now.")
+                    .foregroundStyle(Theme.ink2).fixedSize(horizontal: false, vertical: true)
+                Text(made.link.url).font(Theme.mono(12)).textSelection(.enabled).padding(10)
                     .background(Theme.surface2, in: RoundedRectangle(cornerRadius: 8))
                 HStack {
-                    Button("Copy") { Clipboard.copy(made.token) }
+                    Button("Copy") { Clipboard.copy(made.link.url) }
                     Spacer()
-                    Button("Done") { model.newToken = nil }.buttonStyle(PrimaryButtonStyle())
+                    Button("Done") { model.newSetupLink = nil }.buttonStyle(PrimaryButtonStyle())
                 }
             }
             .padding(22).frame(width: 480)
         }
     }
-}
-
-extension NewModerator: @retroactive Identifiable {
-    public var id: String { moderator.id }
 }

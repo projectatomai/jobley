@@ -43,7 +43,7 @@ struct JobleyMacApp: App {
     }
 }
 
-/// Everything the desk shows. The curator's token comes from the Keychain.
+/// Everything the desk shows. The passkey sign-in (a session) comes from the Keychain.
 @MainActor
 final class DeskModel: ObservableObject {
     enum Section: Hashable {

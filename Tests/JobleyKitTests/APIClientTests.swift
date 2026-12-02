@@ -187,23 +187,33 @@ final class APIClientTests: XCTestCase {
         let applications = try await mac.moderatorApplications()
         XCTAssertTrue(applications.contains { $0.id == application })
 
+        // Approving gives a one-time passkey setup link, never a token. (The passkey itself is
+        // tested in jobley-site's test/passkeys.test.mjs with a software authenticator.)
         let made = try await mac.approve(application: application, canSeeCandidates: false)
-        XCTAssertFalse(made.token.isEmpty)
-        let moderator = APIClient(base: base, client: .iphone, token: made.token)
-        let them = try await moderator.me()
-        XCTAssertEqual(them.role, "moderator")
-        XCTAssertFalse(them.canSeeCandidates)
-        _ = try await moderator.adminJobs(status: "pending")
-        await expectError("forbidden") { _ = try await moderator.candidates() }
-        await expectError("forbidden") { _ = try await moderator.moderators() }
+        XCTAssertNotNil(PasskeyResponse.setupCode(from: made.setup.url))
+        let options = try await publicAPI.passkeyOptions(setupCode: PasskeyResponse.setupCode(from: made.setup.url)!)
+        XCTAssertEqual(options.options.user?.name, "Alex Test")
+        XCTAssertNotNil(options.challenge)
+        let again = try await mac.setupLink(moderator: made.moderator.id)
+        XCTAssertNotEqual(again.url, made.setup.url)
 
         try await mac.setAccess(moderator: made.moderator.id, canSeeCandidates: true)
-        _ = try await moderator.candidates()
         let list = try await mac.moderators()
         XCTAssertEqual(list.first { $0.id == made.moderator.id }?.canSeeCandidates, true)
 
         try await mac.revoke(moderator: made.moderator.id)
-        await expectError("unauthorized") { _ = try await moderator.me() }
+        await expectError("link_expired") { _ = try await self.publicAPI.passkeyOptions(setupCode: PasskeyResponse.setupCode(from: again.url)!) }
+    }
+
+    func testPasskeySignInOptions() async throws {
+        let options = try await publicAPI.passkeySignInOptions()
+        XCTAssertFalse(options.challengeID.isEmpty)
+        XCTAssertNotNil(options.challenge)
+        await expectError("challenge_expired") {
+            _ = try await self.publicAPI.signIn(challengeID: "ch_unknown", assertion: [:])
+        }
+        let keys = try await mac.passkeys()
+        XCTAssertTrue(keys.isEmpty)
     }
 
     func testTokensAreRequired() async throws {

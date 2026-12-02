@@ -6,7 +6,8 @@ import Foundation
 /// leave a review note. That is all. There is no tool to approve, send back, publish or unpublish,
 /// and none that touches candidates; the API also answers `403 people_only` if an agent client tries.
 /// Write tools need "Let agents make changes" in Settings → Agents, and every agent write is logged.
-/// The token comes from the Keychain, never from tool arguments. Queue tools strip the poster's
+/// It uses the Mac app's passkey sign-in (the session in the Keychain), never a token in tool arguments,
+/// and it can never sign in or add a passkey itself. Queue tools strip the poster's
 /// private contact details before anything reaches the agent.
 public final class MCPServer: @unchecked Sendable {
     let api: APIClient
@@ -38,7 +39,7 @@ public final class MCPServer: @unchecked Sendable {
     static var str: [String: Any] { ["type": "string"] }
 
     static var tools: [Tool] { [
-        .init(name: "get_status", summary: "Who this token belongs to, how many posts are in each state, and whether agents may make changes. Call this first."),
+        .init(name: "get_status", summary: "Who the Mac app is signed in as, how many posts are in each state, and whether agents may make changes. Call this first."),
         .init(name: "list_jobs", summary: "Search the public board (published jobs only), newest first.",
               fields: ["query": str, "workplace": str, "type": str, "category": str, "limit": ["type": "integer", "minimum": 1, "maximum": 100]]),
         .init(name: "get_job", summary: "One published job from the public board.", fields: ["job_id": str], required: ["job_id"]),

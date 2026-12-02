@@ -138,7 +138,7 @@ struct DeskColumns: View {
                 StateMessage("Pick a job", detail: "This is the board exactly as everyone sees it.", systemImage: "list.bullet.rectangle")
             }
         case .moderators:
-            StateMessage("Moderators read posts against the rules", detail: "Approving an application shows their token once. Only you can see candidates unless you switch it on for them.", systemImage: "person.badge.shield.checkmark")
+            StateMessage("Moderators read posts against the rules", detail: "Approving an application shows a one-time passkey setup link to hand them. Only you can see candidates unless you switch it on for them.", systemImage: "person.badge.shield.checkmark")
         case .post:
             Color.clear
         }
@@ -215,18 +215,16 @@ struct BoardList: View {
 
 struct SignInPanel: View {
     @ObservedObject var curator: CuratorModel
-    @State private var token = ""
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             JobleyMark(size: 48)
             Text("The curator's desk").font(Theme.display(26))
-            Text("Paste your curator or moderator token to read the review queue. It's kept in your Mac's Keychain.")
+            Text("Curators and moderators sign in with a passkey to read the review queue.")
                 .foregroundStyle(Theme.ink2).fixedSize(horizontal: false, vertical: true)
-            SecureField("Token", text: $token).textFieldStyle(.roundedBorder)
-            Button(curator.signingIn ? "Checking…" : "Sign in") { Task { if await curator.signIn(token: token) { token = "" } } }
-                .buttonStyle(PrimaryButtonStyle()).disabled(curator.signingIn)
-            Text("Moderators get a token when the curator approves their application.").font(.caption).foregroundStyle(Theme.muted)
+            PasskeySignIn(curator: curator).frame(maxWidth: 420, alignment: .leading)
+            Text("Moderators get a one-time setup link when the curator approves their application. Add a second passkey in Settings so you can always get back in.")
+                .font(.caption).foregroundStyle(Theme.muted).fixedSize(horizontal: false, vertical: true)
             Spacer()
         }
         .padding(24)

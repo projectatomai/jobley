@@ -105,9 +105,12 @@ public final class CuratorModel: ObservableObject {
     @Published public var error: String?
     @Published public private(set) var busy = false
     @Published public private(set) var signingIn = false
+    /// The signed-in person's passkeys (Settings shows them; a second one is the way to recover).
+    @Published public private(set) var passkeys: [Passkey] = []
 
     public private(set) var api: APIClient
     let saveToken: (String?) throws -> Void
+    private let authorizer = PasskeyAuthorizer()
 
     public init(api: APIClient, saveToken: @escaping (String?) throws -> Void = { token in
         if let token { try TokenStore.save(token) } else { TokenStore.remove() }
@@ -120,35 +123,87 @@ public final class CuratorModel: ObservableObject {
     public var canSeeCandidates: Bool { me?.isCurator == true || me?.canSeeCandidates == true }
     public func jobs(_ queue: Queue) -> [Job] { lists[queue] ?? [] }
 
-    /// Checks the saved token. Called at launch.
+    /// Checks the saved sign-in. Called at launch.
     public func start() async {
         guard api.hasToken else { return }
         do { me = try await api.me(); await refreshAll() }
-        catch let error as APIError where error.code == "unauthorized" { me = nil; self.error = "That token no longer works. Paste a new one in Settings." }
+        catch let error as APIError where error.code == "unauthorized" {
+            try? saveToken(nil); api = api.withToken(nil); me = nil
+            self.error = "You've been signed out. Sign in with your passkey."
+        }
         catch { self.error = error.localizedDescription }
     }
 
-    public func signIn(token: String) async -> Bool {
-        let trimmed = token.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty else { error = "Paste your token first."; return false }
-        signingIn = true
-        defer { signingIn = false }
-        let candidate = api.withToken(trimmed)
-        do {
-            let who = try await candidate.me()
-            try saveToken(trimmed)
-            api = candidate; me = who; error = nil
-            await refreshAll()
-            return true
-        } catch {
-            self.error = (error as? APIError)?.code == "unauthorized" ? "That token didn't work. Check it and try again." : error.localizedDescription
-            return false
+    /// Signs in with a passkey the person already has.
+    @discardableResult
+    public func signInWithPasskey() async -> Bool {
+        await passkeyStep {
+            let challenge = try await self.api.passkeySignInOptions()
+            let assertion = try await self.authorizer.signIn(challenge)
+            return try await self.api.signIn(challengeID: challenge.challengeID, assertion: assertion)
         }
     }
 
+    /// Adds a first passkey with a one-time setup link (from the curator, or the setup endpoint),
+    /// then signs in with it.
+    @discardableResult
+    public func addFirstPasskey(setupLink: String) async -> Bool {
+        guard let code = PasskeyResponse.setupCode(from: setupLink) else { error = PasskeyError.badLink.localizedDescription; return false }
+        return await passkeyStep {
+            let challenge = try await self.api.passkeyOptions(setupCode: code)
+            let registration = try await self.authorizer.register(challenge)
+            return try await self.api.addPasskey(challengeID: challenge.challengeID, registration: registration, name: PasskeyAuthorizer.deviceName)
+        }
+    }
+
+    /// Adds another passkey while signed in. A second passkey is how a person recovers.
+    public func addAnotherPasskey() async {
+        signingIn = true
+        defer { signingIn = false }
+        do {
+            let challenge = try await api.anotherPasskeyOptions()
+            let registration = try await authorizer.register(challenge)
+            try await api.addAnotherPasskey(challengeID: challenge.challengeID, registration: registration, name: PasskeyAuthorizer.deviceName)
+            error = nil
+            await loadPasskeys()
+        } catch PasskeyError.cancelled {
+        } catch { report(error) }
+    }
+
+    public func loadPasskeys() async {
+        do { passkeys = try await api.passkeys() } catch { report(error) }
+    }
+
+    /// The server keeps the last passkey; Settings only offers Remove when there are two or more.
+    public func removePasskey(_ passkey: Passkey) async {
+        do { try await api.removePasskey(passkey.id); await loadPasskeys() } catch { report(error) }
+    }
+
     public func signOut() {
+        let ending = api
+        Task { try? await ending.signOut() }
         try? saveToken(nil)
-        api = api.withToken(nil); me = nil; stats = nil; lists = [:]; item = nil
+        api = api.withToken(nil); me = nil; stats = nil; lists = [:]; item = nil; passkeys = []
+    }
+
+    private func passkeyStep(_ work: @escaping () async throws -> PasskeySession) async -> Bool {
+        signingIn = true
+        defer { signingIn = false }
+        do {
+            let session = try await work()
+            let signedIn = api.withToken(session.token)
+            let who = try await signedIn.me()
+            try saveToken(session.token)
+            api = signedIn; me = who; error = nil
+            await refreshAll()
+            await loadPasskeys()
+            return true
+        } catch PasskeyError.cancelled {
+            return false
+        } catch {
+            report(error)
+            return false
+        }
     }
 
     public func refreshAll() async {
@@ -270,8 +325,8 @@ public final class CandidatesModel: ObservableObject {
 public final class ModeratorsModel: ObservableObject {
     @Published public private(set) var applications: [ModeratorApplication] = []
     @Published public private(set) var moderators: [Moderator] = []
-    /// Shown once, right after approving, with a Copy button.
-    @Published public var newToken: NewModerator?
+    /// Shown once, right after approving (or making a new link), with a Copy button.
+    @Published public var newSetupLink: ModeratorSetupLink?
     @Published public var error: String?
 
     let api: () -> APIClient
@@ -285,7 +340,16 @@ public final class ModeratorsModel: ObservableObject {
     }
 
     public func approve(_ application: ModeratorApplication, canSeeCandidates: Bool) async {
-        do { newToken = try await api().approve(application: application.id, canSeeCandidates: canSeeCandidates); await reload() }
+        do {
+            let made = try await api().approve(application: application.id, canSeeCandidates: canSeeCandidates)
+            newSetupLink = ModeratorSetupLink(id: made.moderator.id, name: made.moderator.name, link: made.setup)
+            await reload()
+        } catch { self.error = error.localizedDescription }
+    }
+
+    /// A new one-time setup link, for a moderator adding their first passkey or one who lost theirs.
+    public func makeSetupLink(_ moderator: Moderator) async {
+        do { newSetupLink = ModeratorSetupLink(id: moderator.id, name: moderator.name, link: try await api().setupLink(moderator: moderator.id)) }
         catch { self.error = error.localizedDescription }
     }
 
@@ -301,4 +365,11 @@ public final class ModeratorsModel: ObservableObject {
     public func revoke(_ moderator: Moderator) async {
         do { try await api().revoke(moderator: moderator.id); await reload() } catch { self.error = error.localizedDescription }
     }
+}
+
+/// A moderator's one-time passkey setup link, shown once to the curator to hand on.
+public struct ModeratorSetupLink: Identifiable, Sendable {
+    public var id: String
+    public var name: String
+    public var link: SetupLink
 }

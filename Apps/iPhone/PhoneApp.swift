@@ -16,7 +16,7 @@ struct JobleyPhoneApp: App {
 }
 
 /// Everyone gets the board, saved jobs, "Put me forward" and "Post a job". Curators and moderators
-/// paste their token in Settings to get the Review tab: the same queue as the Mac desk.
+/// sign in with a passkey in Settings to get the Review tab: the same queue as the Mac desk.
 @MainActor
 final class PhoneModel: ObservableObject {
     enum Tab: String { case jobs, saved, post, review, settings }

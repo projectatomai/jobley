@@ -287,8 +287,8 @@ public struct Moderator: Codable, Hashable, Identifiable, Sendable {
 
 public struct NewModerator: Codable, Sendable {
     public var moderator: Moderator
-    /// Shown once. Only its SHA-256 is stored on the server.
-    public var token: String
+    /// Shown once: the one-time link the new moderator opens in Jobley to add their passkey.
+    public var setup: SetupLink
 }
 
 public struct PurgeResult: Codable, Sendable {

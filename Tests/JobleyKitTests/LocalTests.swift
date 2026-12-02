@@ -84,6 +84,26 @@ final class LocalModelTests: XCTestCase {
         catch { XCTAssertEqual(error as? APIError, .signedOut) }
     }
 
+    func testPasskeyResponsesAndSetupLinks() throws {
+        let id = Data([0xfb, 0xff, 0x01]), client = Data("{}".utf8), auth = Data([1, 2, 3]), signature = Data([4, 5]), user = Data([6])
+        XCTAssertEqual(id.base64URL, "-_8B")
+        XCTAssertEqual(Data(base64URL: "-_8B"), id)
+        let assertion = PasskeyResponse.assertion(credentialID: id, clientDataJSON: client, authenticatorData: auth, signature: signature, userID: user)
+        XCTAssertEqual(assertion["id"] as? String, "-_8B")
+        XCTAssertEqual(assertion["type"] as? String, "public-key")
+        let response = try XCTUnwrap(assertion["response"] as? [String: Any])
+        XCTAssertEqual(response["clientDataJSON"] as? String, "e30")
+        XCTAssertEqual(response["userHandle"] as? String, "Bg")
+        let registration = PasskeyResponse.registration(credentialID: id, clientDataJSON: client, attestationObject: auth)
+        XCTAssertEqual((registration["response"] as? [String: Any])?["attestationObject"] as? String, "AQID")
+
+        let code = "jl_enroll_" + String(repeating: "ab", count: 32)
+        XCTAssertEqual(PasskeyResponse.setupCode(from: " https://jobley.ai/passkey/#\(code)\n"), code)
+        XCTAssertEqual(PasskeyResponse.setupCode(from: code), code)
+        XCTAssertNil(PasskeyResponse.setupCode(from: "jl_mod_" + String(repeating: "ab", count: 32)))
+        XCTAssertNil(PasskeyResponse.setupCode(from: "https://jobley.ai/passkey/"))
+    }
+
     func testRequestsCarryClientAndToken() throws {
         let client = APIClient(base: URL(string: "https://example.org")!, client: .iphone, token: " abc ")
         let request = try client.request("GET", "api/admin/me", admin: true)

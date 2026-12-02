@@ -43,6 +43,8 @@ targets:
       path: Apps/Mac/JobleyMac.entitlements
       properties:
         com.apple.security.network.client: true
+        # Passkeys for jobley.ai (the site serves /.well-known/apple-app-site-association).
+        com.apple.developer.associated-domains: [webcredentials:jobley.ai]
     info:
       path: Apps/Mac/Info.plist
       properties:
@@ -68,6 +70,11 @@ targets:
       base:
         TARGETED_DEVICE_FAMILY: "1,2"   # iPhone and iPad
         PROVISIONING_PROFILE_SPECIFIER: $(JOBLEY_IOS_RELEASE_PROFILE)
+    entitlements:
+      path: Apps/iPhone/JobleyPhone.entitlements
+      properties:
+        # Passkeys for jobley.ai (the site serves /.well-known/apple-app-site-association).
+        com.apple.developer.associated-domains: [webcredentials:jobley.ai]
     info:
       path: Apps/iPhone/Info.plist
       properties:

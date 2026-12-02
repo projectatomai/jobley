@@ -17,17 +17,15 @@ struct MacSettings: View {
 
 struct AccountSettings: View {
     @EnvironmentObject var desk: DeskModel
-    @State private var token = ""
     @AppStorage(APIClient.serverDefaultsKey) private var server = ""
 
     var body: some View {
-        AccountForm(curator: desk.curator, token: $token, server: $server)
+        AccountForm(curator: desk.curator, server: $server)
     }
 }
 
 struct AccountForm: View {
     @ObservedObject var curator: CuratorModel
-    @Binding var token: String
     @Binding var server: String
 
     var body: some View {
@@ -38,11 +36,14 @@ struct AccountForm: View {
                     LabeledContent("Candidates", value: curator.canSeeCandidates ? "Can see" : "Hidden")
                     Button("Sign out", role: .destructive) { curator.signOut() }
                 } else {
-                    SecureField("Curator or moderator token", text: $token)
-                    Button(curator.signingIn ? "Checking…" : "Sign in") { Task { if await curator.signIn(token: token) { token = "" } } }
-                        .disabled(token.isEmpty || curator.signingIn)
+                    PasskeySignIn(curator: curator)
                 }
-            } header: { Text("Token") } footer: { Text("Kept in your Mac's Keychain, never in a file or sent to an agent.") }
+            } header: { Text("Sign in") } footer: { Text("Curators and moderators sign in with a passkey. Your sign-in is kept in your Mac's Keychain, never in a file or sent to an agent.") }
+            if curator.me != nil {
+                Section {
+                    PasskeyList(curator: curator)
+                } header: { Text("Passkeys") } footer: { Text("Add a second passkey, on another device or a security key, so you can always get back in. The last one can't be removed.") }
+            }
             Section {
                 TextField("Server", text: $server, prompt: Text(APIClient.productionBase.absoluteString))
             } header: { Text("Server") } footer: { Text("Leave empty for Jobley. Restart the app after changing it.") }

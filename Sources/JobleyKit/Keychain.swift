@@ -1,13 +1,14 @@
 import Foundation
 import Security
 
-/// The curator's or a moderator's API token. It lives only in the Keychain, never in defaults,
-/// files or MCP arguments. The MCP process (the same executable) reads it from here too.
+/// The session token a passkey sign-in returns, for the curator or a moderator. It lives only in the
+/// Keychain, never in defaults, files or MCP arguments. The MCP process (the same executable) reads it
+/// from here too. Nobody types or pastes it: people sign in with a passkey.
 public enum TokenStore {
     public static let service = "com.protomota.jobley"
     static let account = "api-token"
 
-    /// Tests, screenshots and unsigned dev builds can pass the token in the environment instead.
+    /// Tests, screenshots and unsigned dev builds can pass a dev server session in the environment instead.
     public static var environmentToken: String? {
         let value = ProcessInfo.processInfo.environment["JOBLEY_TOKEN"]
         return (value?.isEmpty ?? true) ? nil : value
@@ -48,5 +49,5 @@ public enum TokenStore {
 
 public struct KeychainError: Error, LocalizedError {
     public let status: OSStatus
-    public var errorDescription: String? { "The Keychain refused to save the token (\(status))." }
+    public var errorDescription: String? { "The Keychain refused to save your sign-in (\(status))." }
 }

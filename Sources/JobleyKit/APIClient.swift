@@ -23,7 +23,7 @@ public struct APIError: Error, LocalizedError, Equatable, Sendable {
         return message + " " + fields.sorted { $0.key < $1.key }.map(\.value).joined(separator: " ")
     }
 
-    public static let signedOut = APIError(code: "unauthorized", message: "Add your curator or moderator token in Settings first.", httpStatus: 401)
+    public static let signedOut = APIError(code: "unauthorized", message: "Sign in with your passkey in Settings first.", httpStatus: 401)
 }
 
 /// A job post from the "Post a job" form (`POST /api/jobs`).
@@ -108,7 +108,7 @@ public struct JobEdit: Equatable, Sendable {
 }
 
 /// The Jobley API (PRD section 7). Public calls need no token; admin calls send
-/// `Authorization: Bearer <token>` and `X-Client`.
+/// `Authorization: Bearer <session token from a passkey sign-in>` and `X-Client`.
 public struct APIClient: Sendable {
     public let base: URL
     public let client: ClientKind

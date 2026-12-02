@@ -99,7 +99,7 @@ public struct ReviewDetail: View {
             case "published":
                 Button { sheet = .unpublish } label: { Label("Unpublish", systemImage: "eye.slash") }
                     .buttonStyle(SecondaryButtonStyle())
-                Link(destination: URL(string: job.url) ?? Engagement.Links.website) { Label("Open on the site", systemImage: "safari") }
+                Link(destination: URL(string: job.url) ?? AppLinks.website) { Label("Open on the site", systemImage: "safari") }
                     .buttonStyle(SecondaryButtonStyle())
             case "unpublished":
                 Button { Task { _ = await model.publish(job) } } label: { Label("Publish again", systemImage: "megaphone") }

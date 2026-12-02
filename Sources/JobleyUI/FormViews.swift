@@ -128,7 +128,6 @@ public struct PutMeForwardForm: View {
         defer { sending = false }
         do {
             received = try await api.putForward(draft, turnstileToken: gate.token)
-            EngagementModel.shared.recordCoreAction()
         } catch let failure as APIError {
             error = failure
             gate.reset()

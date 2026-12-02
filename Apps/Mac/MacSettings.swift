@@ -9,7 +9,7 @@ struct MacSettings: View {
         TabView {
             AccountSettings().tabItem { Label("Account", systemImage: "person.crop.circle") }
             AgentSettingsTab().tabItem { Label("Agents", systemImage: "cpu") }
-            SupportSettings(updates: updates).tabItem { Label("Support", systemImage: "heart") }
+            AboutSettings(updates: updates).tabItem { Label("About", systemImage: "info.circle") }
         }
         .frame(width: 560, height: 520)
     }
@@ -86,18 +86,16 @@ struct AgentSettingsTab: View {
     }
 }
 
-struct SupportSettings: View {
+struct AboutSettings: View {
     @ObservedObject var updates: AppUpdates
 
     var body: some View {
         Form {
-            Section { SupportRows() } footer: { SupportFooter() }
             Section("About") {
                 LabeledContent("Version", value: "\(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "") (\(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? ""))")
-                Link("Source code (public domain, Unlicense)", destination: Engagement.Links.source)
+                Link("Source code (public domain, Unlicense)", destination: AppLinks.source)
                 if updates.isAvailable { CheckForUpdatesButton(updates: updates) }
             }
-            Section { AtomProductPill().frame(maxWidth: .infinity) }
         }
         .formStyle(.grouped)
     }

@@ -34,15 +34,6 @@ struct DeskColumns: View {
             Task { await desk.refreshSection() }
         }
         .onChange(of: desk.selectedJobID) { Task { await curator.open(desk.selectedJobID) } }
-        .task(id: curator.busy) {
-            // Idle for a few seconds after a decision: the only time the reminder card may appear.
-            guard !curator.busy else { return }
-            try? await Task.sleep(for: .seconds(8))
-            desk.considerReminder()
-        }
-        .sheet(isPresented: $desk.showingReminder) {
-            SupportCard { desk.showingReminder = false }.frame(width: 520, height: 500)
-        }
         .alert("Something went wrong", isPresented: Binding(get: { curator.error != nil }, set: { if !$0 { curator.error = nil } })) {
             Button("OK") { curator.error = nil }
         } message: { Text(curator.error ?? "") }

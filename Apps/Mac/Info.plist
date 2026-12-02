@@ -30,7 +30,7 @@
 		<true/>
 	</dict>
 	<key>NSHumanReadableCopyright</key>
-	<string>A Project ATOM project. Free and open source, public domain (Unlicense).</string>
+	<string>Free and open source, public domain (Unlicense).</string>
 	<key>SUFeedURL</key>
 	<string>$(JOBLEY_UPDATE_FEED)</string>
 	<key>SUPublicEDKey</key>

@@ -58,7 +58,6 @@ final class DeskModel: ObservableObject {
     @Published var section: Section = .queue(.pending)
     @Published var selectedJobID: String?
     @Published var selectedCandidateID: String?
-    @Published var showingReminder = false
     private var purged = false
 
     init() {
@@ -72,7 +71,6 @@ final class DeskModel: ObservableObject {
         if let start = ProcessInfo.processInfo.environment["JOBLEY_SECTION"] { section = Self.section(named: start) }
         selectedJobID = ProcessInfo.processInfo.environment["JOBLEY_JOB"]
         selectedCandidateID = ProcessInfo.processInfo.environment["JOBLEY_CANDIDATE"]
-        showingReminder = ProcessInfo.processInfo.environment["JOBLEY_SHOW_CARD"] == "1"
         #endif
     }
 
@@ -122,11 +120,5 @@ final class DeskModel: ObservableObject {
         guard !purged, curator.me?.isCurator == true else { return }
         purged = true
         _ = try? await curator.api.purge()
-    }
-
-    /// The reminder card shows only when the desk is idle and nothing is in front of it.
-    func considerReminder() {
-        guard !showingReminder, NSApp.isActive, NSApp.keyWindow?.attachedSheet == nil else { return }
-        if EngagementModel.shared.rules.claimReminder() { showingReminder = true }
     }
 }

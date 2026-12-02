@@ -28,23 +28,12 @@ struct PhoneSettings: View {
                     Text("Add a second passkey so you can always get back in. The last one can't be removed.")
                 }
             }
-            Section {
-                SupportRows()
-            } header: {
-                Text("Support Jobley")
-            } footer: {
-                SupportFooter()
-            }
             Section("About") {
                 LabeledContent("Version", value: "\(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "") (\(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? ""))")
-                Link("Source code (public domain, Unlicense)", destination: Engagement.Links.source)
+                Link("Source code (public domain, Unlicense)", destination: AppLinks.source)
                 Link("Privacy", destination: URL(string: "https://jobley.ai/privacy/")!)
                 Link("What counts as a good job", destination: URL(string: "https://jobley.ai/help/#rules")!)
             }
-            Section {
-                AtomProductPill().frame(maxWidth: .infinity)
-            }
-            .listRowBackground(Color.clear)
         }
         .navigationTitle("Settings")
     }

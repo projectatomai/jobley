@@ -66,7 +66,7 @@ public final class SavedJobs: ObservableObject {
 
     public func toggle(_ job: Job) {
         if contains(job) { jobs.removeAll { $0.id == job.id } }
-        else { jobs.insert(job, at: 0); EngagementModel.shared.recordCoreAction() }
+        else { jobs.insert(job, at: 0) }
         defaults.set(try? JSONEncoder().encode(jobs), forKey: Self.key)
     }
 }
@@ -247,7 +247,7 @@ public final class CuratorModel: ObservableObject {
     public func save(_ job: Job, edit: JobEdit) async -> Bool {
         let changes = edit.changes(from: job)
         guard !changes.isEmpty else { return true }
-        return await decide(job, countsAsCore: false) { try await self.api.edit(job: job.id, changes: changes) }
+        return await decide(job) { try await self.api.edit(job: job.id, changes: changes) }
     }
 
     public func addNote(_ job: Job, note: String) async -> Bool {
@@ -262,12 +262,11 @@ public final class CuratorModel: ObservableObject {
         } catch { report(error); return false }
     }
 
-    private func decide(_ job: Job, countsAsCore: Bool = true, _ work: @escaping () async throws -> Job) async -> Bool {
+    private func decide(_ job: Job, _ work: @escaping () async throws -> Job) async -> Bool {
         busy = true
         defer { busy = false }
         do {
             _ = try await work()
-            if countsAsCore { EngagementModel.shared.recordCoreAction() }
             await refreshAll()
             await open(job.id)
             return true
@@ -313,7 +312,6 @@ public final class CandidatesModel: ObservableObject {
     public func introduce(_ candidate: Candidate, jobID: String, note: String) async -> Bool {
         do {
             _ = try await api().introduce(candidate: candidate.id, jobID: jobID, note: note)
-            EngagementModel.shared.recordCoreAction()
             await reload(); await open(candidate.id)
             return true
         } catch { self.error = error.localizedDescription; return false }

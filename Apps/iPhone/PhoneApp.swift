@@ -1,5 +1,4 @@
 import SwiftUI
-import StoreKit
 import JobleyKit
 import JobleyUI
 
@@ -39,7 +38,6 @@ struct PhoneRoot: View {
     @ObservedObject var app: PhoneModel
     @ObservedObject var curator: CuratorModel
     @ObservedObject var board: BoardModel
-    @Environment(\.requestReview) private var requestReview
 
     var body: some View {
         TabView(selection: $app.tab) {
@@ -66,15 +64,6 @@ struct PhoneRoot: View {
             await board.loadMeta()
             await board.reload()
             await curator.start()
-        }
-        .task(id: EngagementModel.shared.rules.coreActions) {
-            // App Store builds ask for a rating once, after five core actions, two seconds after idle.
-            try? await Task.sleep(for: .seconds(2))
-            let production: Bool = await {
-                guard case .verified(let transaction) = try? await AppTransaction.shared else { return false }
-                return transaction.environment == .production
-            }()
-            if EngagementModel.shared.rules.claimReview(isProductionAppStore: production) { requestReview() }
         }
     }
 }
@@ -173,7 +162,7 @@ struct JobScreen: View {
             .padding(.horizontal, 20).padding(.vertical, 12)
             .background(.bar)
         }
-        .toolbar { ShareLink(item: URL(string: job.url) ?? Engagement.Links.website) }
+        .toolbar { ShareLink(item: URL(string: job.url) ?? AppLinks.website) }
         .navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $puttingForward) {
             NavigationStack {

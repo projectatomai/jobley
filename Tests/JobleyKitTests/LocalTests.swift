@@ -1,68 +1,6 @@
 import XCTest
 @testable import JobleyKit
 
-final class EngagementTests: XCTestCase {
-    var defaults: UserDefaults!
-    var engagement: Engagement!
-
-    override func setUp() {
-        defaults = UserDefaults(suiteName: "jobley.tests.\(UUID().uuidString)")!
-        engagement = Engagement(defaults: defaults)
-    }
-
-    func reachMilestone() { for _ in 0..<Engagement.milestone { engagement.recordCoreAction() } }
-
-    func testNotBeforeTheMilestone() {
-        for _ in 0..<(Engagement.milestone - 1) { engagement.recordCoreAction() }
-        XCTAssertFalse(engagement.claimReminder())
-        engagement.recordCoreAction()
-        XCTAssertTrue(engagement.claimReminder())
-    }
-
-    func testSevenDayWait() {
-        reachMilestone()
-        let start = Date(timeIntervalSince1970: 1_800_000_000)
-        XCTAssertTrue(engagement.claimReminder(now: start))
-        XCTAssertFalse(engagement.claimReminder(now: start.addingTimeInterval(6 * 86_400)))
-        XCTAssertTrue(engagement.claimReminder(now: start.addingTimeInterval(7 * 86_400)))
-    }
-
-    func testKeepsComingBackUntilEveryActionIsChecked() {
-        reachMilestone()
-        let start = Date(timeIntervalSince1970: 1_800_000_000)
-        XCTAssertFalse(engagement.record(.share), "one click does not stop it")
-        XCTAssertTrue(engagement.claimReminder(now: start))
-        for action in Engagement.Action.allCases.dropLast() { engagement.record(action) }
-        XCTAssertTrue(engagement.claimReminder(now: start.addingTimeInterval(8 * 86_400)))
-        XCTAssertTrue(engagement.record(Engagement.Action.allCases.last!))
-        XCTAssertFalse(engagement.claimReminder(now: start.addingTimeInterval(30 * 86_400)))
-    }
-
-    func testLaterReturnsAfterTheInterval() {
-        reachMilestone()
-        let start = Date(timeIntervalSince1970: 1_800_000_000)
-        engagement.later(now: start)
-        XCTAssertFalse(engagement.isReminderDue(now: start.addingTimeInterval(86_400)))
-        XCTAssertTrue(engagement.isReminderDue(now: start.addingTimeInterval(7 * 86_400)))
-    }
-
-    func testDontShowAgainIsPermanentAndPerPrompt() {
-        reachMilestone()
-        engagement.neverShow(.reminder)
-        XCTAssertFalse(engagement.claimReminder(now: .distantFuture))
-        XCTAssertTrue(defaults.bool(forKey: "jobley.prompt.reminder.neverShow"))
-        XCTAssertTrue(engagement.claimReview(isProductionAppStore: true), "another prompt is not hidden by it")
-    }
-
-    func testReviewOnlyInProductionOnceAfterTheMilestone() {
-        XCTAssertFalse(engagement.claimReview(isProductionAppStore: true))
-        reachMilestone()
-        XCTAssertFalse(engagement.claimReview(isProductionAppStore: false), "never in TestFlight or Xcode")
-        XCTAssertTrue(engagement.claimReview(isProductionAppStore: true))
-        XCTAssertFalse(engagement.claimReview(isProductionAppStore: true), "only once")
-    }
-}
-
 final class LocalModelTests: XCTestCase {
     func testPayText() {
         XCTAssertEqual(Pay(min: 82000, max: 98000, currency: "USD", period: "year").text, "$82,000 to $98,000 a year")

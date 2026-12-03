@@ -12,6 +12,12 @@ People decide everything. Nothing in Jobley ranks, scores, filters or decides on
 
 Free and open source, public domain under [The Unlicense](LICENSE). No ads, no paid posts, no purchases. Help is free through the [feedback form](https://projectatom.ai/apps?app=jobley#feedback). A [Project ATOM](https://projectatom.ai/) project.
 
+## Language: Rust first
+
+Rust is our programming language of choice across all of our products, this one included. New apps, features, tools, services and firmware are written in Rust. Web pages may use HTML, CSS and JavaScript where a browser needs them, with Rust compiled to WebAssembly where it fits. Do not start new work in Swift or any other platform-only language.
+
+Status: This app is written in Swift today. It is a candidate to port to Rust. Keep the working Swift code running until the port is planned; don't rewrite it piecemeal.
+
 ## Build
 
 ```sh
